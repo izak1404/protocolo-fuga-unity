@@ -50,3 +50,6 @@ Explorar cada setor do laboratório, coletar todos os cartões de acesso espalha
 
 ## Histórico de Versões
 * **v0.1:** Concepção do jogo, definição de escopo, criação do repositório e GDD inicial.
+* **v.02:** Direcao visual, sprites proprios, model sheet, concept art e mapas das fases.
+* **v0.3:** Protótipo jogável com movimentação, dash, patrulha de drone, coleta de cartões, colisões em Tilemap e prefabs.
+* **v0.4:** Animações 2D (agente e drone), HUD completo (vidas, cartões, Game Over e Vitória), efeitos sonoros e Menu Principal.

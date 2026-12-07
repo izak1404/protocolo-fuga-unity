@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class GameManager : MonoBehaviour
 {
@@ -7,7 +8,19 @@ public class GameManager : MonoBehaviour
 
     [Header("Configurações")]
     public int lives = 3;
-    public string nextSceneName; // Nome da próxima fase a ser carregada
+    public string nextSceneName;
+
+    [Header("UI")]
+    public TMP_Text livesText;
+    public TMP_Text keysText;
+    public GameObject gameOverPanel;
+    public GameObject victoryPanel;
+
+    [Header("Áudio")]
+    public AudioSource sfxSource;
+    public AudioClip keyClip;
+    public AudioClip hitClip;
+    public AudioClip doorClip;
 
     private int keysCollected = 0;
     private int totalKeys = 0;
@@ -16,26 +29,34 @@ public class GameManager : MonoBehaviour
     {
         if (Instance == null) Instance = this;
         else Destroy(gameObject);
-        
+
         Time.timeScale = 1f;
     }
 
     void Start()
     {
-        // Conta quantas chaves existem na fase atual
         totalKeys = GameObject.FindGameObjectsWithTag("Key").Length;
-        Debug.Log("Chaves necessárias: " + totalKeys);
+        if (gameOverPanel != null) gameOverPanel.SetActive(false);
+        if (victoryPanel != null) victoryPanel.SetActive(false);
+        UpdateUI();
+    }
+
+    void UpdateUI()
+    {
+        if (livesText != null) livesText.text = "Vidas: " + lives;
+        if (keysText != null) keysText.text = "Cartões: " + keysCollected + "/" + totalKeys;
     }
 
     public void CollectKey()
     {
         keysCollected++;
-        Debug.Log("Chaves pegas: " + keysCollected + "/" + totalKeys);
+        PlaySfx(keyClip);
+        UpdateUI();
 
         if (keysCollected >= totalKeys)
         {
-            Debug.Log("Todas as chaves coletadas! Porta aberta.");
-            ExitDoor door = FindFirstObjectByType<ExitDoor>(); // Na Unity 6, para anteriores use FindObjectOfType
+            PlaySfx(doorClip);
+            ExitDoor door = FindFirstObjectByType<ExitDoor>();
             if (door != null) door.Unlock();
         }
     }
@@ -43,12 +64,13 @@ public class GameManager : MonoBehaviour
     public void LoseLife()
     {
         lives--;
-        Debug.Log("Vidas restantes: " + lives);
+        PlaySfx(hitClip);
+        UpdateUI();
 
         if (lives <= 0)
         {
-            Debug.Log("Fim de Jogo!");
-            RestartLevel();
+            Time.timeScale = 0f;
+            if (gameOverPanel != null) gameOverPanel.SetActive(true);
         }
     }
 
@@ -56,18 +78,34 @@ public class GameManager : MonoBehaviour
     {
         if (keysCollected < totalKeys) return;
 
+        Time.timeScale = 0f;
+        if (victoryPanel != null) victoryPanel.SetActive(true);
+    }
+
+    public void LoadNextLevel()
+    {
+        Time.timeScale = 1f;
         if (!string.IsNullOrEmpty(nextSceneName))
-        {
             SceneManager.LoadScene(nextSceneName);
-        }
         else
-        {
-            Debug.Log("Parabéns! Você concluiu o jogo!");
-        }
+            SceneManager.LoadScene("MainMenu");
     }
 
     public void RestartLevel()
     {
+        Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void GoToMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("MainMenu");
+    }
+
+    void PlaySfx(AudioClip clip)
+    {
+        if (sfxSource != null && clip != null)
+            sfxSource.PlayOneShot(clip);
     }
 }
