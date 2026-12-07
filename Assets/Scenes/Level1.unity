@@ -4020,7 +4020,7 @@ GameObject:
   - component: {fileID: 504641702}
   m_Layer: 0
   m_Name: Walls
-  m_TagString: Untagged
+  m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4968,7 +4968,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 6
+  orthographic size: 8
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -5827,7 +5827,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   lives: 3
-  nextSceneName: 
+  nextSceneName: Level2
   livesText: {fileID: 255065516}
   keysText: {fileID: 1480797175}
   gameOverPanel: {fileID: 1279478731}
