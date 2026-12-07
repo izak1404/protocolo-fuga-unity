@@ -53,3 +53,5 @@ Explorar cada setor do laboratório, coletar todos os cartões de acesso espalha
 * **v.02:** Direcao visual, sprites proprios, model sheet, concept art e mapas das fases.
 * **v0.3:** Protótipo jogável com movimentação, dash, patrulha de drone, coleta de cartões, colisões em Tilemap e prefabs.
 * **v0.4:** Animações 2D (agente e drone), HUD completo (vidas, cartões, Game Over e Vitória), efeitos sonoros e Menu Principal.
+* **v0.5:** Beta / Feature Lock
+* **v1.0:** Implementação das Fases 2 e 3, progressão completa de cenas, ajuste de patrulha com colisão nas paredes e geração da build executável para Windows.
