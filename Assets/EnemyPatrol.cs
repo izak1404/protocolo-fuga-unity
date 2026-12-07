@@ -2,39 +2,36 @@ using UnityEngine;
 
 public class EnemyPatrol : MonoBehaviour
 {
-    public Vector2 patrolOffset = new Vector2(4f, 0f); // Quanto ele vai andar a partir do início
+    [Header("Direção Inicial (ex: X=1 horizontal, Y=1 vertical)")]
+    public Vector2 moveDirection = new Vector2(1f, 0f);
     public float speed = 2.5f;
 
-    private Vector3 startPos;
-    private Vector3 endPos;
-    private Vector3 targetPos;
     private SpriteRenderer sr;
+    private float flipCooldown = 0f;
 
     void Start()
     {
         sr = GetComponent<SpriteRenderer>();
-        startPos = transform.position;
-        endPos = startPos + (Vector3)patrolOffset;
-        targetPos = endPos;
+        moveDirection = moveDirection.normalized;
     }
 
     void Update()
     {
-        Vector3 prevPos = transform.position;
-        transform.position = Vector3.MoveTowards(transform.position, targetPos, speed * Time.deltaTime);
+        if (flipCooldown > 0f)
+            flipCooldown -= Time.deltaTime;
 
-        // Virar o drone dependendo da direção
-        if (sr != null && Mathf.Abs(transform.position.x - prevPos.x) > 0.001f)
-            sr.flipX = transform.position.x < prevPos.x;
+        transform.Translate(moveDirection * speed * Time.deltaTime);
 
-        if (Vector3.Distance(transform.position, targetPos) < 0.05f)
-            targetPos = (targetPos == endPos) ? startPos : endPos;
+        if (sr != null && Mathf.Abs(moveDirection.x) > 0.01f)
+            sr.flipX = moveDirection.x < 0;
     }
 
-    void OnDrawGizmosSelected()
+    void OnTriggerEnter2D(Collider2D other)
     {
-        Gizmos.color = Color.red;
-        Vector3 origin = Application.isPlaying ? startPos : transform.position;
-        Gizmos.DrawLine(origin, origin + (Vector3)patrolOffset);
+        if (other.CompareTag("Wall") && flipCooldown <= 0f)
+        {
+            moveDirection = -moveDirection;
+            flipCooldown = 0.15f; // Evita ficar preso tremendo na parede
+        }
     }
 }
